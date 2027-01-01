@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
@@ -29,6 +30,8 @@ const strictNotFoundPaths = [
   "/download/",
   "/guide",
   "/guides/run-vst3-without-daw/nested",
+  "/pricing",
+  "/checkout/success",
   "/Blog",
   "/blog/",
   "/blog/unknown-article",
@@ -44,6 +47,15 @@ for (const path of strictNotFoundPaths) {
   );
 }
 
+// Vercel applies redirects before it looks for a file, so a redirect from a page
+// that is still built would hide it, and one that ends anywhere but on a page
+// would send the visitor through a second redirect or to a 404.
+const { redirects } = JSON.parse(await readFile(resolve(projectRoot, "vercel.json"), "utf8"));
+for (const { source, destination } of redirects) {
+  assert(!paths.includes(source), `redirect from ${source} hides a page that is still built`);
+  assert(paths.includes(destination), `redirect from ${source} ends on ${destination}, which is not a page`);
+}
+
 console.log(
-  `[verify:routes] ${paths.length} canonical routes (${blogPaths.length} blog) and ${strictNotFoundPaths.length} strict not-found variants verified`,
+  `[verify:routes] ${paths.length} canonical routes (${blogPaths.length} blog), ${strictNotFoundPaths.length} strict not-found variants, and ${redirects.length} redirects verified`,
 );

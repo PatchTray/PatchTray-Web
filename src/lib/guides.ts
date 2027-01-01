@@ -21,7 +21,7 @@ export const FIRST_VST3_CHAIN_GUIDE: GuideArticleDefinition = {
   category: "setup guide",
   readingTime: "3 minute read",
   published: "2026-07-27",
-  reviewed: "2026-08-05",
+  reviewed: "2026-12-31",
   topics: ["audio devices", "VST3 chains", "PatchTray setup", "presets"],
 };
 
@@ -49,7 +49,7 @@ export const VST3_WITHOUT_DAW_GUIDE: GuideArticleDefinition = {
   category: "workflow guide",
   readingTime: "7 minute read",
   published: "2026-07-27",
-  reviewed: "2026-08-05",
+  reviewed: "2026-12-31",
   topics: ["VST3 host", "Windows audio", "audio-device routing", "live effects"],
 };
 

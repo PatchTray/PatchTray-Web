@@ -24,12 +24,6 @@ export const routes: readonly RouteDef[] = [
     listed: true,
     blurb: "download — get the beta",
   },
-  {
-    path: "/pricing",
-    page: "pricing",
-    listed: true,
-    blurb: "pricing — plans and licenses",
-  },
   { path: "/faq", page: "faq", listed: true, blurb: "faq — direct product answers" },
   { path: "/guides", page: "guides", listed: true, blurb: "guides — live audio workflows" },
   {
@@ -56,20 +50,13 @@ export const routes: readonly RouteDef[] = [
     path: "/refunds",
     page: "refunds",
     listed: true,
-    blurb: "refunds — money and disputes",
+    blurb: "refunds — earlier purchases",
   },
   { path: "/support", page: "support", listed: true, blurb: "support — get help" },
-  // Transactional, and reached only by redirect from Stripe. Never listed, never
-  // in navigation, and `noindex` in both `pageMeta` and the Vercel headers.
-  {
-    path: "/checkout/success",
-    page: "checkoutSuccess",
-    listed: false,
-  },
   { path: "/concepts", page: "concepts", listed: false },
 ];
 
-/** Routes safe to advertise. Excludes `/concepts` and transactional pages. */
+/** Routes safe to advertise. Excludes `/concepts`. */
 export const publicRoutes = routes.filter((route) => route.listed);
 
 export function isPotentialBlogPath(pathname: string): boolean {

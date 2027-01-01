@@ -17,11 +17,6 @@ function env(key: keyof ImportMetaEnv, fallback = ""): string {
   return typeof value === "string" ? value.trim() : fallback;
 }
 
-function currency(key: keyof ImportMetaEnv, fallback: string): string {
-  const value = env(key, fallback).toUpperCase();
-  return /^[A-Z]{3}$/.test(value) ? value : fallback;
-}
-
 export const siteConfig = {
   /**
    * Origin for canonical URLs. Override on preview deployments so they do not
@@ -37,7 +32,7 @@ export const siteConfig = {
    */
   releaseVersion: env("VITE_RELEASE_VERSION", "0.1.0"),
   /**
-   * The evergreen installer, which never changes with a release. Overridable so
+   * The installer of the latest release, at a fixed address. Overridable so
    * a deployment can point elsewhere, or blank it to render the pending state.
    */
   downloadUrl: env("VITE_DOWNLOAD_URL", INSTALLER_DOWNLOAD_URL),
@@ -45,26 +40,6 @@ export const siteConfig = {
   releaseManifestUrl: env("VITE_RELEASE_MANIFEST_URL", "/api/release"),
 
   releaseState: env("VITE_RELEASE_STATE", "public beta"),
-
-  /** Published Pro pricing. Override via env if needed; do not invent other amounts in UI. */
-  proMonthlyPrice: env("VITE_PRO_MONTHLY_PRICE", "$4.99"),
-  proLifetimePrice: env("VITE_PRO_LIFETIME_PRICE", "$39.99"),
-  /** ISO 4217 currency shared by the two published Pro offers. */
-  proPriceCurrency: currency("VITE_PRO_PRICE_CURRENCY", "USD"),
-
-  /**
-   * Published Stripe Payment Links. Environment overrides make it possible to
-   * replace a link without a code release; the public defaults keep local and
-   * self-hosted builds connected to the live storefront.
-   */
-  proMonthlyCheckoutUrl: env(
-    "VITE_PRO_MONTHLY_CHECKOUT_URL",
-    "https://buy.stripe.com/eVq3cu8984Z36Pi9VweQM00",
-  ),
-  proLifetimeCheckoutUrl: env(
-    "VITE_PRO_LIFETIME_CHECKOUT_URL",
-    "https://buy.stripe.com/eVqcN44WWgHLa1u5FgeQM01",
-  ),
 
   /** Published contact for support, privacy requests, and security reports. */
   supportEmail: env("VITE_SUPPORT_EMAIL", "support@patchtray.io"),

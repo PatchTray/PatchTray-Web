@@ -16,16 +16,16 @@ const sections: readonly DocSection[] = [
           <li>
             <strong>monthly</strong>
             <span>
-              A {siteConfig.proMonthlyPrice} charge is refundable only while its license key is unused. Once the
-              key has been activated, no charge on that subscription can be refunded — not the first one, and not
-              a later renewal.
+              A monthly charge is refundable only while its license key is unused. Once the key has been
+              activated, no charge on that subscription can be refunded — not the first one, and not a later
+              renewal.
             </span>
           </li>
           <li>
             <strong>lifetime</strong>
             <span>
-              The {siteConfig.proLifetimePrice} purchase is refundable within <strong>7 days</strong> of the
-              charge, whether or not the key has been used.
+              The purchase is refundable within <strong>7 days</strong> of the charge, whether or not the key has
+              been used.
             </span>
           </li>
         </ul>
@@ -34,8 +34,8 @@ const sections: readonly DocSection[] = [
           next charge and you keep Pro through the period you paid for — see <a href="#cancelling">below</a>.
         </p>
         <p>
-          A charge made before this policy took effect — the date is at the top of this page — is covered by the
-          previous policy of 14 days on either plan.
+          These rules have applied since August 5, 2026. A charge made before that date is covered by the previous
+          policy of 14 days on either plan.
         </p>
         <p>
           Statutory rights come first. Where the law where you live gives you a longer or stronger cancellation
@@ -82,9 +82,13 @@ const sections: readonly DocSection[] = [
           period you already paid for runs out. A refund reverses a charge and revokes the license immediately.
         </p>
         <p>
+          To cancel, write to <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a> from the
+          email address you used at checkout.
+        </p>
+        <p>
           Because a used monthly key cannot be refunded, cancelling is the remedy for a subscription you no longer
           want — and cancelling before the period ends is what prevents the next charge rather than arguing about
-          it afterwards. See the <a href="/terms">terms</a> for how renewal works.
+          it afterwards. See the <a href="/terms#purchases">terms</a> for how renewal works.
         </p>
         <p>
           A lifetime purchase does not renew and has nothing to cancel. Within its 7 days it is a refund or
@@ -128,9 +132,9 @@ const sections: readonly DocSection[] = [
           loses Pro. This is automatic — it follows the refund itself, not a separate decision.
         </p>
         <p>
-          PatchTray keeps working at the Free limits: 4 VST3 nodes and 1 preset. Nothing is uninstalled and your
-          saved presets are not deleted, though presets beyond the Free limit cannot be loaded until you are on Pro
-          again.
+          Version 0.5.7 and older go back to their limits: up to 4 VST3 nodes, 1 saved preset, and one input and
+          one output. Nothing is uninstalled and your saved presets are not deleted, though those versions cannot
+          load presets beyond the limit. Versions after 0.5.7 have no limits and need no license key.
         </p>
         <p>Stripe returns the money to your original payment method on its own schedule, typically within days.</p>
       </>
@@ -149,7 +153,7 @@ const sections: readonly DocSection[] = [
         </p>
         <p>
           If a dispute was a mistake, or you resolve it with your bank, contact support — a suspended license can
-          be restored once the payment record is settled, but a revoked one may need to be repurchased.
+          be restored once the payment record is settled, but a revoked one may stay revoked.
         </p>
         <p>
           Please email first. A refund request is usually resolved in less time than a dispute takes to open, and
@@ -180,7 +184,7 @@ const sections: readonly DocSection[] = [
           refunds and billing · <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
         </p>
         <p>
-          terms · <a href="/terms">product, license, and sale terms</a>
+          terms · <a href="/terms">website, download, and purchase terms</a>
         </p>
         <p>
           privacy · <a href="/privacy">how data is handled</a>
@@ -202,7 +206,7 @@ export function RefundsPage() {
           or seven days.
         </>
       }
-      lead="What makes a PatchTray Pro charge refundable on each plan, how to ask, what happens to your license afterwards, and why emailing works better than opening a payment dispute."
+      lead="This policy is for PatchTray Pro licenses people already bought. PatchTray is free and open source, and this website no longer sells Pro. Below: what makes a charge refundable on each plan, how to ask, what happens to your license afterwards, and why emailing works better than opening a payment dispute."
       effective={EFFECTIVE}
       sections={sections}
     />

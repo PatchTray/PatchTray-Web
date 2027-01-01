@@ -16,7 +16,7 @@ export type PageMeta = {
    * Omitted for anything that should stay out of search results.
    */
   canonicalPath?: string;
-  /** Transactional, unlinked, or error routes. Pairs with an `X-Robots-Tag` header. */
+  /** Unlinked or error routes. Pairs with an `X-Robots-Tag` header. */
   noindex?: true;
   openGraphTitle: string;
   openGraphDescription: string;
@@ -36,8 +36,8 @@ type PageMetaInput = Omit<
  * Social cards. A page that is actually shared — the home page, a guide, the FAQ
  * — earns the screenshot that matches what the reader is about to get, because
  * an identical card on every URL suppresses the click-through that earns links.
- * Legal and transactional routes keep the brand default; nobody shares those,
- * and a product screenshot beside a refund policy reads as a mistake.
+ * Legal routes keep the brand default; nobody shares those, and a product
+ * screenshot beside a refund policy reads as a mistake.
  */
 const CANVAS_IMAGE: OpenGraphImage = {
   path: "/assets/patchtray-canvas.png",
@@ -50,14 +50,6 @@ const CANVAS_IMAGE: OpenGraphImage = {
 const PORTS_IMAGE: OpenGraphImage = {
   path: "/assets/patchtray-ports.png",
   alt: "PatchTray's ASIO input port dialog mapping a stereo Voicemeeter insert onto the left and right channels of a chain.",
-  width: 1280,
-  height: 720,
-  type: "image/png",
-};
-
-const SETTINGS_IMAGE: OpenGraphImage = {
-  path: "/assets/patchtray-settings.png",
-  alt: "PatchTray audio settings showing an ASIO device as one supported duplex-device configuration example.",
   width: 1280,
   height: 720,
   type: "image/png",
@@ -85,24 +77,16 @@ export const pageMeta: Record<PageName, PageMeta> = {
   home: definePage({
     title: "PatchTray — a visual VST3 host for live audio",
     description:
-      "PatchTray is a visual VST3 host for live audio on Windows, with support for compatible duplex ASIO, Windows Audio, and DirectSound devices.",
+      "PatchTray is a free, open-source visual VST3 host for live audio on Windows, with support for compatible duplex ASIO, Windows Audio, and DirectSound devices.",
     canonicalPath: "/",
     openGraphTitle: "PatchTray — a visual VST3 host for live audio",
   }),
   download: definePage({
     title: "Download PatchTray for Windows",
     description:
-      "Download PatchTray for Windows, review supported duplex audio-device backends, and compare the Free and Pro VST3 host plans.",
+      "Download PatchTray for Windows, the free and open-source VST3 host for live audio, and review the supported duplex audio-device backends.",
     canonicalPath: "/download",
-    openGraphImage: SETTINGS_IMAGE,
-  }),
-  pricing: definePage({
-    title: "PatchTray pricing — Free, Pro monthly, and Pro lifetime",
-    description:
-      "PatchTray Pro pricing: unlimited VST3 nodes and presets for a monthly subscription or a one-time lifetime purchase, with a 7-day refund window on lifetime.",
-    canonicalPath: "/pricing",
-    openGraphTitle: "PatchTray pricing — buy a Pro license",
-    openGraphImage: TELEMETRY_IMAGE,
+    openGraphImage: PORTS_IMAGE,
   }),
   firstVst3ChainGuide: definePage({
     title: "How to build your first VST3 plugin chain on Windows",
@@ -117,9 +101,9 @@ export const pageMeta: Record<PageName, PageMeta> = {
     canonicalPath: "/guides",
   }),
   faq: definePage({
-    title: "PatchTray FAQ — VST3, audio devices, and licensing",
+    title: "PatchTray FAQ — VST3, audio devices, and open source",
     description:
-      "Direct answers about PatchTray for Windows, live VST3 processing, supported audio backends, VoiceMeeter Patch Inserts, latency, and Free versus Pro.",
+      "Direct answers about PatchTray for Windows, live VST3 processing, supported audio backends, VoiceMeeter Patch Inserts, latency, and open source.",
     canonicalPath: "/faq",
     openGraphTitle: "PatchTray FAQ — answers for live Windows audio",
     openGraphImage: TELEMETRY_IMAGE,
@@ -141,30 +125,25 @@ export const pageMeta: Record<PageName, PageMeta> = {
   privacy: definePage({
     title: "Privacy policy — PatchTray",
     description:
-      "What PatchTray stores for purchases, licenses, and device activation, who processes it, and how long it is kept.",
+      "What PatchTray stores when you visit this website, write to support, or use a Pro license you already bought, who processes it, and how long it is kept.",
     canonicalPath: "/privacy",
   }),
   terms: definePage({
     title: "Terms — PatchTray",
     description:
-      "The terms covering PatchTray Free and Pro entitlements, billing, device limits, offline leases, and acceptable use.",
+      "The terms for the PatchTray website, the PatchTray downloads, and the Pro licenses people already bought.",
     canonicalPath: "/terms",
   }),
   refunds: definePage({
     title: "Refunds and disputes — PatchTray",
-    description: "The refund and payment-dispute policy for PatchTray Pro monthly and lifetime licenses.",
+    description: "The refund and payment-dispute policy for PatchTray Pro licenses people already bought.",
     canonicalPath: "/refunds",
   }),
   support: definePage({
-    title: "PatchTray support — audio routing, licenses, downloads, and billing",
+    title: "PatchTray support — audio routing, downloads, and earlier purchases",
     description:
-      "Get help with PatchTray audio-device routing, licenses, activation, downloads, billing, and privacy or security reports.",
+      "Get help with PatchTray audio-device routing, downloads, bugs, earlier Pro purchases, and privacy or security reports.",
     canonicalPath: "/support",
-  }),
-  checkoutSuccess: definePage({
-    title: "Payment submitted — PatchTray Pro",
-    description: "Your PatchTray Pro payment was submitted. Your license key arrives by email.",
-    noindex: true,
   }),
   concepts: definePage({
     title: "PatchTray concepts — design review",

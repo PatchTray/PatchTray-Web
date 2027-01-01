@@ -4,6 +4,7 @@ import { ArrowMark, WindowsMark } from "../components/marks";
 import { CanvasStatement } from "../components/CanvasStatement";
 import { ClosingCta } from "../components/ClosingCta";
 import { HostStatement } from "../components/HostStatement";
+import { OpenSourceStatement } from "../components/OpenSourceStatement";
 import { ProductProof } from "../components/ProductProof";
 import { UseCaseStrip } from "../components/UseCaseStrip";
 import { TrayPresence } from "../components/TrayPresence";
@@ -141,6 +142,8 @@ export function HomePage() {
       <UseCaseStrip />
 
       <TrayPresence />
+
+      <OpenSourceStatement />
 
       <ClosingCta />
     </PageFrame>

@@ -17,17 +17,16 @@ import type { FixedPageName } from "./types";
  * distrust the signal, so leave a date alone unless the wording actually moved.
  */
 export const legalEffective = {
-  privacy: "2026-07-27",
-  terms: "2026-08-05",
-  refunds: "2026-08-05",
+  privacy: "2026-12-31",
+  terms: "2026-12-31",
+  refunds: "2026-12-31",
 } as const;
 
 /** Pages whose copy carries no date of its own. Bump when the wording changes. */
 const editorialReviewed = {
-  home: "2026-07-27",
-  download: "2026-07-27",
-  pricing: "2026-08-05",
-  support: "2026-07-27",
+  home: "2026-12-31",
+  download: "2026-12-31",
+  support: "2026-12-31",
 } as const;
 
 function newestGuideReview(): string {
@@ -39,8 +38,8 @@ function newestGuideReview(): string {
 
 /**
  * The `lastmod` for a fixed route, or `undefined` for routes that should not
- * advertise one. Transactional and unlisted routes never reach the sitemap, so
- * they have no date to report.
+ * advertise one. Unlisted routes never reach the sitemap, so they have no date to
+ * report.
  */
 export function contentDate(page: FixedPageName): string | undefined {
   if (page in legalEffective) {

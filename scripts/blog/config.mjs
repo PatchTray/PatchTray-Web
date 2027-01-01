@@ -44,7 +44,6 @@ export const FIXED_SITE_PATHS = new Set([
   "/",
   "/blog",
   "/blog/feed.xml",
-  "/checkout/success",
   "/concepts",
   "/download",
   "/faq",

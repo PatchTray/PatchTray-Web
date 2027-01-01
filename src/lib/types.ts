@@ -12,7 +12,6 @@ import type {
 export type PageName =
   | "home"
   | "download"
-  | "pricing"
   | "firstVst3ChainGuide"
   | "guides"
   | "faq"
@@ -22,7 +21,6 @@ export type PageName =
   | "terms"
   | "refunds"
   | "support"
-  | "checkoutSuccess"
   | "concepts"
   | "blog"
   | "blogArticle"

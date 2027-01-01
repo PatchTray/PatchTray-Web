@@ -55,15 +55,15 @@ const sections: readonly GuideArticleSection[] = [
         </p>
         <figure className="app-capture article-capture">
           <CaptureImage
-            baseName="patchtray-settings"
+            baseName="patchtray-ports"
             sourceWidths={[640, 1280]}
             width={1280}
             height={720}
             sizes="(max-width: 980px) calc(100vw - 32px), 720px"
-            alt="PatchTray audio settings showing an ASIO device as one supported duplex-device configuration example."
+            alt="PatchTray's ASIO input port dialog with a stereo pair selected, as one supported duplex-device configuration example."
           />
           <figcaption>
-            <span>PatchTray audio device</span>
+            <span>PatchTray input ports</span>
             <strong>[ ASIO example / one supported backend ]</strong>
           </figcaption>
         </figure>
@@ -141,10 +141,10 @@ const sections: readonly GuideArticleSection[] = [
           stream, rehearsal, or performance.
         </p>
         <div className="article-note">
-          <strong>Free and Pro</strong>
+          <strong>Limits in 0.5.7 and older</strong>
           <p>
-            Free supports up to four VST3 nodes and one preset. Pro removes the node and preset limits. The
-            audio-routing model is the same on both plans.
+            Version 0.5.7 and older allow up to 4 VST3 nodes, 1 saved preset, and one input and one output.
+            Versions after 0.5.7 have no limits and need no license key.
           </p>
         </div>
       </>

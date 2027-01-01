@@ -27,11 +27,10 @@ const MIN_MESSAGE_CHARS = 20;
 const MAX_EMAIL_CHARS = 254;
 
 const TOPICS = new Set([
-  "license not received",
-  "lost key or recovery",
-  "activation or device limit",
-  "billing, refund, or dispute",
+  "problem with the app",
   "download or install",
+  "question",
+  "earlier purchase or license key",
   "security or privacy",
   "something else",
 ]);
@@ -77,12 +76,12 @@ function clientIp(request) {
 
 /**
  * The rate limiter needs a stable key per sender, not an address it can be read
- * back out of. Hashing keeps the stored counter consistent with how the
- * licensing service already treats caller IPs.
+ * back out of. The privacy policy promises that its counters hold a hash of the
+ * IP address rather than the address itself.
  *
  * `SUPPORT_RATELIMIT_PEPPER` is optional but worth setting: IPv4 is small enough
- * to enumerate against an unpeppered hash. It must not be either of the
- * licensing service's peppers — this codebase is not allowed to hold those.
+ * to enumerate against an unpeppered hash. It must be a value of its own, never a
+ * secret that another service also uses.
  */
 function rateLimitKey(ip) {
   return createHash("sha256")
