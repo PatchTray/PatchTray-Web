@@ -8,10 +8,8 @@ import type { ResolvedPage } from "./lib/types";
 import "./styles.css";
 
 /**
- * Analytics never needs a query string, and `/checkout/success` is reached with a
- * Stripe session id attached. The page strips it from the address bar on mount,
- * but the first pageview can fire before that — so drop it here too, for every
- * route, rather than relying on the ordering.
+ * Analytics never needs a query string, and a link from another service can
+ * carry an identifier in one. Drop it for every route so none is ever recorded.
  */
 function stripQuery(url: string): string {
   const cut = url.indexOf("?");

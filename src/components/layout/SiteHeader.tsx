@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import { siteConfig } from "../../config";
 import type { PageName } from "../../lib/types";
 import { analyticsEvents } from "../../lib/analytics";
+import { newTabProps } from "../../lib/links";
+import { REPOSITORY_URL } from "../../lib/release";
 import { ArrowMark, Mark, MenuMark, WindowsMark } from "../marks";
 
 export function SiteHeader({ current }: { current: PageName }) {
@@ -11,10 +13,10 @@ export function SiteHeader({ current }: { current: PageName }) {
   const nav = [
     ["home", "/"],
     ["download", "/download"],
-    ["pricing", "/pricing"],
     ["guides", "/guides"],
     ...(__BLOG_ENABLED__ ? ([["blog", "/blog"]] as const) : []),
     ["faq", "/faq"],
+    ["source code", REPOSITORY_URL],
   ] as const;
 
   useEffect(() => {
@@ -41,10 +43,12 @@ export function SiteHeader({ current }: { current: PageName }) {
             <a
               key={label}
               href={href}
+              {...newTabProps(href)}
               aria-current={current === label ? "page" : undefined}
               className={current === label ? "is-current" : ""}
             >
               {label}
+              {href === REPOSITORY_URL ? <span className="visually-hidden"> (opens in a new tab)</span> : null}
             </a>
           ))}
         </nav>
@@ -92,12 +96,16 @@ export function SiteHeader({ current }: { current: PageName }) {
             <a
               key={label}
               href={href}
+              {...newTabProps(href)}
               aria-current={current === label ? "page" : undefined}
               className="mobile-nav__link"
               style={{ "--i": String(index + 1) } as CSSProperties}
             >
               <span className="mobile-nav__index">{String(index + 1).padStart(2, "0")}</span>
-              <span className="mobile-nav__label">{label}</span>
+              <span className="mobile-nav__label">
+                {label}
+                {href === REPOSITORY_URL ? <span className="visually-hidden"> (opens in a new tab)</span> : null}
+              </span>
               <ArrowMark />
             </a>
           ))}

@@ -2,12 +2,13 @@ import { PageFrame } from "../components/layout/PageFrame";
 import { ArrowMark } from "../components/marks";
 import { SectionRule } from "../components/SectionRule";
 import { faqEntries, faqReview } from "../lib/faqs";
+import { newTabProps } from "../lib/links";
 
 const categories = [
   ["product", "product"],
   ["routing", "signal routing"],
   ["plugins", "plug-ins"],
-  ["licensing", "free + pro"],
+  ["open-source", "free + open source"],
 ] as const;
 
 export function FaqPage() {
@@ -18,8 +19,8 @@ export function FaqPage() {
           <p className="terminal-label">patchtray / answers</p>
           <h1>the signal path, explained.</h1>
           <p className="page-lead">
-            Direct answers about PatchTray, audio-device routing, VST3 effects, VoiceMeeter, latency, and licensing.
-            Start with the question closest to your setup.
+            Direct answers about PatchTray, audio-device routing, VST3 effects, VoiceMeeter, latency, open source,
+            and earlier Pro purchases. Start with the question closest to your setup.
           </p>
           <div className="faq-hero__meta" aria-label="FAQ coverage">
             <span className="faq-flag faq-flag--primary">faq / {faqEntries.length} answers</span>
@@ -64,9 +65,11 @@ export function FaqPage() {
                       <div className="faq-answer">
                         <p>{entry.answer}</p>
                         {entry.links?.map((link) => (
-                          <a key={link.href} href={link.href}>
-                            [ {link.label} ] <ArrowMark />
-                          </a>
+                          <div key={link.href}>
+                            <a href={link.href} {...newTabProps(link.href)}>
+                              [ {link.label} ] <ArrowMark />
+                            </a>
+                          </div>
                         ))}
                       </div>
                     </details>

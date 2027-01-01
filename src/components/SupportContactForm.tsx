@@ -3,11 +3,10 @@ import { hasValue, siteConfig } from "../config";
 
 /** Must match the `TOPICS` set in `api/support.js`. */
 const TOPICS = [
-  "license not received",
-  "lost key or recovery",
-  "activation or device limit",
-  "billing, refund, or dispute",
+  "problem with the app",
   "download or install",
+  "question",
+  "earlier purchase or license key",
   "security or privacy",
   "something else",
 ] as const;
@@ -162,7 +161,7 @@ export function SupportContactForm() {
   return (
     <form className="support-form" onSubmit={handleSubmit} noValidate>
       <div className="support-form__field">
-        <label htmlFor={`${fieldId}-email`}>your purchase email</label>
+        <label htmlFor={`${fieldId}-email`}>your email</label>
         <input
           id={`${fieldId}-email`}
           name="email"
@@ -170,7 +169,7 @@ export function SupportContactForm() {
           required
           maxLength={254}
           autoComplete="email"
-          placeholder="the address you used at checkout"
+          placeholder="an address you can read replies at"
         />
       </div>
 

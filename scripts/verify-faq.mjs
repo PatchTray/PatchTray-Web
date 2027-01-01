@@ -60,7 +60,11 @@ function verifyFaqDocument(html, sitemap, source) {
   }
 
   assert(sitemap.includes("<loc>https://www.patchtray.io/faq</loc>"), `${source} sitemap omits /faq`);
-  const referenceUrls = [...html.matchAll(/<a[^>]+href="(\/[^"]+#[^"]+)"/g)].map((match) => match[1]);
+  // Only the links inside answers: an answer must never point at a page that is gone.
+  const answers = [...html.matchAll(/<div class="faq-answer">([\s\S]*?)<\/details>/g)].map((match) => match[1]);
+  const referenceUrls = answers.flatMap((answer) =>
+    [...answer.matchAll(/<a[^>]+href="(\/[^"]*)"/g)].map((match) => match[1]),
+  );
   return { questionCount: questions.length, referenceUrls };
 }
 
@@ -78,7 +82,7 @@ async function readLocalRoute(pathname) {
   return readFile(resolve(projectRoot, "dist", filename), "utf8");
 }
 
-async function verifyReferenceAnchors(referenceUrls, source) {
+async function verifyReferences(referenceUrls, source) {
   const uniqueReferences = [...new Set(referenceUrls)];
   await Promise.all(uniqueReferences.map(async (referenceUrl) => {
     const url = new URL(referenceUrl, productionOrigin ?? "https://www.patchtray.io");
@@ -87,7 +91,7 @@ async function verifyReferenceAnchors(referenceUrls, source) {
       : await readLocalRoute(url.pathname);
     const fragment = decodeURIComponent(url.hash.slice(1));
     assert(
-      document.includes(`id="${fragment}"`),
+      !fragment || document.includes(`id="${fragment}"`),
       `${source} evidence link ${referenceUrl} has no matching destination anchor`,
     );
   }));
@@ -114,5 +118,5 @@ if (productionOrigin) {
 }
 
 const { questionCount, referenceUrls } = verifyFaqDocument(html, sitemap, source);
-const referenceCount = await verifyReferenceAnchors(referenceUrls, source);
-console.log(`[verify:faq] ${source}: ${questionCount} visible answers match FAQPage JSON-LD; review provenance, canonical URL, sitemap, and ${referenceCount} evidence anchors verified`);
+const referenceCount = await verifyReferences(referenceUrls, source);
+console.log(`[verify:faq] ${source}: ${questionCount} visible answers match FAQPage JSON-LD; review provenance, canonical URL, sitemap, and ${referenceCount} evidence links verified`);

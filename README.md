@@ -21,7 +21,8 @@ The site provides:
 
 - a product overview and current Windows download;
 - PatchTray setup and live-audio workflow guides;
-- answers about VST3 hosting, audio routing, licensing, and compatibility; and
+- answers about VST3 hosting, audio routing, compatibility, and the open-source
+  project; and
 - support, privacy, terms, and refund information.
 
 <p align="center">
@@ -37,12 +38,11 @@ and Low Latency modes. VoiceMeeter Patch Inserts are an optional
 expanded multichannel workflow. Processing can continue while the application
 is minimized to the Windows system tray.
 
-Installers and updater metadata are served from the PatchTray download service.
-The public release repository carries release notes, approved media assets, and
-issue tracking:
+PatchTray is free and open source, under the AGPL-3.0. Its source code,
+releases, and issue tracker are in the PatchTray repository:
 
-- [Download PatchTray for Windows](https://download.patchtray.io/PatchTrayInstaller.exe)
-- [PatchTray public repository](https://github.com/PatchTray/PatchTray)
+- [Download PatchTray for Windows](https://github.com/PatchTray/PatchTray/releases/latest/download/PatchTraySetup.exe)
+- [PatchTray source code](https://github.com/PatchTray/PatchTray)
 - [Getting started](https://www.patchtray.io/guides/build-your-first-vst3-chain)
 - [Support](https://www.patchtray.io/support)
 

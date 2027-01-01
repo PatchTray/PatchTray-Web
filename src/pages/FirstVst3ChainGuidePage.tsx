@@ -100,10 +100,10 @@ const sections: readonly GuideArticleSection[] = [
           Once the connection reads correctly, save a preset so you can return to the same chain.
         </p>
         <div className="article-note">
-          <strong>Free and Pro</strong>
+          <strong>Limits in 0.5.7 and older</strong>
           <p>
-            Free includes one preset and up to four VST3 nodes. Pro unlocks unlimited presets and
-            unlimited VST3 nodes.
+            Version 0.5.7 and older allow up to 4 VST3 nodes, 1 saved preset, and one input and one output.
+            Versions after 0.5.7 have no limits and need no license key.
           </p>
         </div>
         <div className="article-cta">

@@ -5,6 +5,7 @@ import { DownloadBuildButton } from "../components/DownloadBuildButton";
 import { SectionRule } from "../components/SectionRule";
 import { PageFrame } from "../components/layout/PageFrame";
 import { useLatestRelease } from "../hooks/useLatestRelease";
+import { isLimitedVersion, LAST_LIMITED_VERSION, REPOSITORY_URL } from "../lib/release";
 
 export function DownloadPage() {
   const release = useLatestRelease();
@@ -19,8 +20,8 @@ export function DownloadPage() {
           for Windows.
         </h1>
         <p className="page-lead">
-          Download the public beta and build a live VST3 chain around one compatible duplex audio device. Start
-          with Free, then upgrade if you need more nodes or presets.
+          Download the public beta and build a live VST3 chain around one compatible duplex audio device.
+          PatchTray is free and open source.
         </p>
       </section>
 
@@ -38,6 +39,24 @@ export function DownloadPage() {
             <p>Windows build · public beta</p>
           </div>
           <DownloadBuildButton />
+        </div>
+        {isLimitedVersion(release.version) ? (
+          <div className="release-module__foot">
+            <span>limits</span>
+            <p>
+              PatchTray {release.version} still has the old Free limits: up to 4 VST3 nodes, 1 saved preset, and
+              one input and one output. Versions after {LAST_LIMITED_VERSION} have no limits and need no license
+              key.
+            </p>
+          </div>
+        ) : null}
+        <div className="release-module__foot">
+          <span>Pro</span>
+          <p>
+            This website no longer sells PatchTray Pro. A key you already have still works in {LAST_LIMITED_VERSION}{" "}
+            and older. Versions after {LAST_LIMITED_VERSION} need no license key. More under{" "}
+            <a href="/support#purchases">earlier purchases</a>.
+          </p>
         </div>
         <div className="release-module__foot">
           <span>requirements</span>
@@ -80,19 +99,19 @@ export function DownloadPage() {
             <a className="button button--text" href="/guides/build-your-first-vst3-chain">
               [ read the setup guide ] <ArrowMark />
             </a>
-            <a className="button button--text" href="/pricing">
-              [ see pricing ] <ArrowMark />
+            <a className="button button--text" href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+              [ view the source code ] <ArrowMark />
             </a>
           </div>
         </div>
-        <figure className="app-capture app-capture--settings">
+        <figure className="app-capture app-capture--ports">
           <CaptureImage
-            baseName="patchtray-settings"
+            baseName="patchtray-ports"
             sourceWidths={[640, 1280]}
             width={1280}
             height={720}
             sizes="(max-width: 980px) calc(100vw - 32px), 42vw"
-            alt="PatchTray audio settings showing an ASIO device as one supported duplex-device configuration example."
+            alt="PatchTray's ASIO input port dialog with a stereo pair selected, as one supported duplex-device configuration example."
           />
           <figcaption>
             <span>current app view</span>

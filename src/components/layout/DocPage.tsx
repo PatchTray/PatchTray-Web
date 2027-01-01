@@ -81,15 +81,3 @@ function formatDate(iso: string): string {
     timeZone: "UTC",
   });
 }
-
-/**
- * An unresolved item in otherwise finished copy — a legal entity name, a
- * jurisdiction, anything that needs a real answer before publication.
- *
- * It reuses the footer's `[ pending ]` idiom deliberately: an unfinished legal
- * page should look unfinished. Any page still rendering one of these must not be
- * linked from the footer or handed to a customer.
- */
-export function Pending({ children }: { children: ReactNode }) {
-  return <span className="legal-pending">[ {children} — pending ]</span>;
-}

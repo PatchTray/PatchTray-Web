@@ -1,6 +1,9 @@
+import { siteConfig } from "../config";
+import { REPOSITORY_URL } from "./release";
+
 export type FaqEntry = {
   id: string;
-  category: "product" | "routing" | "plugins" | "licensing";
+  category: "product" | "routing" | "plugins" | "open-source";
   question: string;
   answer: string;
   links?: readonly { label: string; href: string }[];
@@ -12,8 +15,8 @@ export type FaqEntry = {
  * the named public release and the website's current terms.
  */
 export const faqReview = {
-  date: "2026-08-05",
-  productVersion: "0.5.3",
+  date: "2026-12-31",
+  productVersion: "0.5.7",
 } as const;
 
 /**
@@ -91,27 +94,57 @@ export const faqEntries: readonly FaqEntry[] = [
       "Buffer controls and behavior vary by backend and device. Start with a stable device-recommended setting, account for latency added by individual plugins, and change one setting at a time while checking for clicks or dropouts.",
   },
   {
-    id: "free-vs-pro",
-    category: "licensing",
-    question: "What is the difference between PatchTray Free and Pro?",
+    id: "is-it-free",
+    category: "open-source",
+    question: "Is PatchTray free?",
     answer:
-      "PatchTray Free includes up to 4 VST3 nodes in a graph and 1 preset. PatchTray Pro includes unlimited VST3 nodes and unlimited presets; monthly and lifetime purchases differ in billing and device allowance, not the audio-routing workflow.",
-    links: [{ label: "compare Free and Pro", href: "/pricing#compare" }],
+      "Yes. PatchTray is free and open source. Versions after 0.5.7 have no limits and need no license key. Version 0.5.7 and older are free too, but limited to 4 VST3 nodes, 1 saved preset, and one input and one output.",
+    links: [{ label: "download PatchTray", href: "/download" }],
+  },
+  {
+    id: "source-code",
+    category: "open-source",
+    question: "Is PatchTray open source, and where is the code?",
+    answer:
+      "Yes. The source code is on GitHub at github.com/PatchTray/PatchTray, under the GNU Affero General Public License, version 3. You can read it, build it yourself, change it, and share your version under the same license.",
+    links: [{ label: "view the source code", href: REPOSITORY_URL }],
+  },
+  {
+    id: "limits-0-5-7",
+    category: "open-source",
+    question: "Which limits does PatchTray 0.5.7 have?",
+    answer:
+      "Version 0.5.7 and older allow up to 4 VST3 nodes, 1 saved preset, and one input and one output. A Pro key you already have lifts these limits. Versions after 0.5.7 have no limits and need no license key.",
+    links: [{ label: "see which version the download has", href: "/download" }],
+  },
+  {
+    id: "pro-key",
+    category: "open-source",
+    question: "What about my Pro license key or subscription?",
+    answer:
+      `A Pro key you already have still works in PatchTray 0.5.7 and older, including activation, moving it to another device, and key recovery inside the app. Versions after 0.5.7 need no license key. This website no longer sells Pro. A monthly subscription renews until you cancel it: write to ${siteConfig.supportEmail} from the email address you used at checkout.`,
+    links: [
+      { label: "read the rules for earlier purchases", href: "/terms#purchases" },
+      { label: "read the refund policy", href: "/refunds" },
+    ],
   },
   {
     id: "offline",
-    category: "licensing",
+    category: "product",
     question: "Does PatchTray need a constant internet connection?",
     answer:
-      "No. After activation, monthly Pro licenses can run offline for up to 7 days and lifetime Pro licenses for up to 30 days. PatchTray refreshes the lease after a successful validation; if the lease expires, Pro features stop until validation succeeds.",
-    links: [{ label: "read the offline-use terms", href: "/terms#offline" }],
+      "No. PatchTray processes audio on your computer and works offline. Versions after 0.5.7 have no license to check. In version 0.5.7 and older, an activated Pro key runs offline for up to 7 days on monthly and up to 30 days on lifetime. PatchTray refreshes that lease after a successful validation; if the lease expires, Pro features stop until validation succeeds.",
+    links: [{ label: "read the offline-use terms", href: "/terms#purchases" }],
   },
   {
     id: "support",
     category: "product",
     question: "Where can I get help with PatchTray?",
     answer:
-      "Use the PatchTray support page for installation, audio routing, activation, device, billing, privacy, or security questions. Include your Windows version, selected audio backend and device, PatchTray version, and exact error text for audio issues.",
-    links: [{ label: "open PatchTray support", href: "/support" }],
+      "Report bugs and suggest ideas as issues on GitHub. Use the PatchTray support page for questions, earlier purchases, security reports, and anything private. Include your Windows version, selected audio backend and device, PatchTray version, and exact error text for audio issues.",
+    links: [
+      { label: "open PatchTray support", href: "/support" },
+      { label: "see the issues on GitHub", href: `${REPOSITORY_URL}/issues` },
+    ],
   },
 ];

@@ -5,8 +5,8 @@ import { useEffect } from "react";
  *
  * The browser resolves a fragment as soon as the document loads, which for this
  * SPA is before React has put any sections in the DOM — so a deep link such as
- * `/refunds#disputes` would otherwise land at the top of the page. Same-page
- * clicks on the table of contents are unaffected either way.
+ * `/guides/build-your-first-vst3-chain#start` would otherwise land at the top of
+ * the page. Same-page clicks on the table of contents are unaffected either way.
  */
 export function useHashScroll() {
   useEffect(() => {

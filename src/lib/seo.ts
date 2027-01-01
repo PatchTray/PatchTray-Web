@@ -1,7 +1,7 @@
 import { siteConfig } from "../config";
 import { guideArticles } from "./guides";
 import { faqEntries, faqReview } from "./faqs";
-import { REPOSITORY_URL } from "./release";
+import { REPOSITORY_URL, SOURCE_LICENSE_URL } from "./release";
 import { pageMeta } from "./pageMeta";
 import type {
   BlogAuthor,
@@ -121,51 +121,6 @@ function fixedAlternateFeeds(page: PageName): AlternateFeed[] {
     : [];
 }
 
-function priceAmount(label: string): string | undefined {
-  return label.replaceAll(",", "").match(/\d+(?:\.\d+)?/)?.[0];
-}
-
-function softwareOffers() {
-  const offers: Array<Record<string, unknown>> = [
-    {
-      "@type": "Offer",
-      name: "PatchTray Free",
-      price: "0",
-      priceCurrency: siteConfig.proPriceCurrency,
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl("/download"),
-    },
-  ];
-
-  const monthly = priceAmount(siteConfig.proMonthlyPrice);
-  if (monthly) {
-    offers.push({
-      "@type": "Offer",
-      name: "PatchTray Pro monthly",
-      price: monthly,
-      priceCurrency: siteConfig.proPriceCurrency,
-      availability: "https://schema.org/InStock",
-      url: siteConfig.proMonthlyCheckoutUrl,
-      description: "Monthly PatchTray Pro subscription with unlimited VST3 nodes and presets.",
-    });
-  }
-
-  const lifetime = priceAmount(siteConfig.proLifetimePrice);
-  if (lifetime) {
-    offers.push({
-      "@type": "Offer",
-      name: "PatchTray Pro lifetime",
-      price: lifetime,
-      priceCurrency: siteConfig.proPriceCurrency,
-      availability: "https://schema.org/InStock",
-      url: siteConfig.proLifetimeCheckoutUrl,
-      description: "One-time PatchTray Pro purchase with unlimited VST3 nodes and presets.",
-    });
-  }
-
-  return offers;
-}
-
 const organizationId = `${siteConfig.siteOrigin}/#organization`;
 
 function organizationReference() {
@@ -223,43 +178,16 @@ function fixedStructuredData(page: PageName, pageUrl: string): unknown[] {
         publisher: organizationReference(),
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Windows",
+        license: SOURCE_LICENSE_URL,
         softwareRequirements:
           "Windows and one compatible logical duplex device using ASIO, DirectSound, or Windows Audio in Shared, Exclusive, or Low Latency mode",
-        offers: softwareOffers(),
-      },
-    ];
-  }
-
-  if (page === "pricing") {
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: pageMeta.pricing.title,
-        description: pageMeta.pricing.description,
-        inLanguage: "en-US",
-        publisher: organizationReference(),
-        // The same software entity described on /download, referenced by its
-        // `@id` so the offers consolidate onto one product rather than
-        // declaring a second, competing PatchTray.
-        mainEntity: {
-          "@type": "SoftwareApplication",
-          "@id": `${siteConfig.siteOrigin}/#software`,
-          name: "PatchTray",
-          applicationCategory: "MultimediaApplication",
-          operatingSystem: "Windows",
-          offers: softwareOffers(),
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: pageUrl,
         },
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "PatchTray", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Pricing", item: pageUrl },
-        ],
       },
     ];
   }
