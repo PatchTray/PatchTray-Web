@@ -36,7 +36,7 @@ export const siteConfig = {
    * a deployment can point elsewhere, or blank it to render the pending state.
    */
   downloadUrl: env("VITE_DOWNLOAD_URL", INSTALLER_DOWNLOAD_URL),
-  /** Where the browser reads the manifest from; `/api/release` proxies the download service (no CORS on the feed). */
+  /** Where the browser reads the manifest from; `/api/release` passes on the one from GitHub, which has no CORS headers. */
   releaseManifestUrl: env("VITE_RELEASE_MANIFEST_URL", "/api/release"),
 
   releaseState: env("VITE_RELEASE_STATE", "public beta"),
