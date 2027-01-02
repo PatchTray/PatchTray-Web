@@ -50,7 +50,7 @@ function start() {
       if (release) publish(release);
     })
     .catch(() => {
-      /* Offline or the download service is down: keep the build-time / configured values. */
+      /* Offline or GitHub is down: keep the build-time / configured values. */
     });
 }
 
